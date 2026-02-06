@@ -27,12 +27,11 @@
  */
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Deskpro\API\URLInterpolator;
 use Deskpro\API\URLInterpolatorInterface;
 
-/**
- * @coversDefaultClass \DeskPRO\API\URLInterpolator
- */
+#[CoversClass(URLInterpolator::class)]
 class URLInterpolatorTest extends TestCase
 {
     /**
@@ -48,18 +47,12 @@ class URLInterpolatorTest extends TestCase
         $this->fixture = new URLInterpolator();
     }
 
-    /**
-     * @covers ::interpolate
-     */
     public function testInterpolateNoParams()
     {
         $actual = $this->fixture->interpolate('/articles', []);
         $this->assertEquals('/articles', $actual);
     }
 
-    /**
-     * @covers ::interpolate
-     */
     public function testInterpolateQueryParams()
     {
         $params = [
@@ -71,9 +64,6 @@ class URLInterpolatorTest extends TestCase
         $this->assertEquals('/articles?limit=5&offset=100', $actual);
     }
 
-    /**
-     * @covers ::interpolate
-     */
     public function testInterpolatePlaceholders()
     {
         $params = [
@@ -85,9 +75,6 @@ class URLInterpolatorTest extends TestCase
         $this->assertEquals('/articles/100/5', $actual);
     }
 
-    /**
-     * @covers ::interpolate
-     */
     public function testInterpolateAll()
     {
         $params = [

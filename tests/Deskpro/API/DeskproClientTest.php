@@ -27,6 +27,7 @@
  */
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Deskpro\API\DeskproClient;
 use Deskpro\API\APIResponseInterface;
 use GuzzleHttp\Client;
@@ -35,33 +36,21 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\RequestInterface;
 
-/**
- * @coversDefaultClass \DeskPRO\API\DeskPROClient
- */
+#[CoversClass(DeskproClient::class)]
 class DeskproClientTest extends TestCase
 {
-    /**
-     * @covers ::setAuthToken
-     */
     public function testSetAuthToken()
     {
         $client = $this->getMockClient();
         $this->assertSame($client, $client->setAuthToken(1, 'testing'));
     }
 
-    /**
-     * @covers ::setAuthKey
-     */
     public function testSetAuthKey()
     {
         $client = $this->getMockClient();
         $this->assertSame($client, $client->setAuthKey(1, 'testing'));
     }
 
-    /**
-     * @covers ::setHelpdeskUrl
-     * @covers ::getHelpdeskUrl
-     */
     public function testSetGetHelpdeskUrl()
     {
         $client = $this->getMockClient();
@@ -69,10 +58,6 @@ class DeskproClientTest extends TestCase
         $this->assertEquals('testing', $client->getHelpdeskUrl());
     }
 
-    /**
-     * @covers ::getHTTPClient
-     * @covers ::setHTTPClient
-     */
     public function testSetGetHTTPClient()
     {
         $client = $this->getMockClient();
@@ -82,10 +67,6 @@ class DeskproClientTest extends TestCase
         $this->assertSame($httpClient, $client->getHTTPClient());
     }
 
-    /**
-     * @covers ::getDefaultHeaders
-     * @covers ::setDefaultHeaders
-     */
     public function testSetGetDefaultHeaders()
     {
         $client = $this->getMockClient();
@@ -97,9 +78,6 @@ class DeskproClientTest extends TestCase
         $this->assertSame($headers, $client->getDefaultHeaders());
     }
 
-    /**
-     * @covers ::request
-     */
     public function testRequest()
     {
         $client = $this->getMockClient([
@@ -110,9 +88,6 @@ class DeskproClientTest extends TestCase
         $this->assertIsArray($resp);
     }
 
-    /**
-     * @covers ::requestAsync
-     */
     public function testRequestAsync()
     {
         $client = $this->getMockClient([
@@ -124,9 +99,6 @@ class DeskproClientTest extends TestCase
         $this->assertIsArray($resp);
     }
 
-    /**
-     * @covers ::get
-     */
     public function testGet()
     {
         $body = [
@@ -165,9 +137,6 @@ class DeskproClientTest extends TestCase
         $this->assertEquals($meta['count'], $body['meta']['count']);
     }
 
-    /**
-     * @covers ::getAsync
-     */
     public function testGetAsync()
     {
         $body = [
@@ -207,9 +176,6 @@ class DeskproClientTest extends TestCase
         $this->assertEquals($meta['count'], $body['meta']['count']);
     }
 
-    /**
-     * @covers ::post
-     */
     public function testPost()
     {
         $body = [
@@ -238,9 +204,6 @@ class DeskproClientTest extends TestCase
         $this->assertEquals($data[0], $body);
     }
 
-    /**
-     * @covers ::postAsync
-     */
     public function testPostAsync()
     {
         $body = [
@@ -270,9 +233,6 @@ class DeskproClientTest extends TestCase
         $this->assertEquals($data[0], $body);
     }
 
-    /**
-     * @covers ::put
-     */
     public function testPut()
     {
         $body = [
@@ -301,9 +261,6 @@ class DeskproClientTest extends TestCase
         $this->assertEquals($data[0], $body);
     }
 
-    /**
-     * @covers ::putAsync
-     */
     public function testPutAsync()
     {
         $body = [
@@ -333,9 +290,6 @@ class DeskproClientTest extends TestCase
         $this->assertEquals($data[0], $body);
     }
 
-    /**
-     * @covers ::delete
-     */
     public function testDelete()
     {
         $client = $this->getMockClient([
@@ -346,9 +300,6 @@ class DeskproClientTest extends TestCase
         $this->assertIsArray($resp);
     }
 
-    /**
-     * @covers ::deleteAsync
-     */
     public function testDeleteAsync()
     {
         $client = $this->getMockClient([
@@ -360,9 +311,6 @@ class DeskproClientTest extends TestCase
         $this->assertIsArray($resp);
     }
 
-    /**
-     * @covers ::batch
-     */
     public function testBatch()
     {
         $body = [
@@ -404,9 +352,6 @@ class DeskproClientTest extends TestCase
         $this->assertEquals($resp['102']->getData(), $body['responses']['102']['data']);
     }
 
-    /**
-     * @covers ::batchAsync
-     */
     public function testBatchAsync()
     {
         $body = [
@@ -450,10 +395,6 @@ class DeskproClientTest extends TestCase
         $this->assertEquals($resp['102']->getData(), $body['responses']['102']['data']);
     }
 
-    /**
-     * @covers ::get
-     * @covers ::getLastHTTPResponse
-     */
     public function testGetLastHTTPResponse()
     {
         $lastResponse = new Response(200, [], json_encode([]));
@@ -465,10 +406,6 @@ class DeskproClientTest extends TestCase
         $this->assertSame($lastResponse, $client->getLastHTTPResponse());
     }
 
-    /**
-     * @covers ::get
-     * @covers ::getLastHTTPRequest
-     */
     public function testGetLastHTTPRequest()
     {
         $client = $this->getMockClient();
@@ -477,10 +414,6 @@ class DeskproClientTest extends TestCase
         $this->assertInstanceOf(RequestInterface::class, $client->getLastHTTPRequest());
     }
 
-    /**
-     * @covers ::get
-     * @covers ::getLastHTTPRequestException
-     */
     public function testGetLastHTTPRequestException()
     {
         $client = $this->getMockClient([
@@ -498,9 +431,6 @@ class DeskproClientTest extends TestCase
         $this->assertNull($client->getLastHTTPRequestException());
     }
 
-    /**
-     * @covers ::get
-     */
     public function testGetThrowsAPIException()
     {
         $this->expectException(DeskPRO\API\Exception\APIException::class);
@@ -516,9 +446,6 @@ class DeskproClientTest extends TestCase
         $client->get('/articles');
     }
 
-    /**
-     * @covers ::get
-     */
     public function testGetThrowsMalformedResponseException()
     {
         $this->expectException(DeskPRO\API\Exception\MalformedResponseException::class);
@@ -530,9 +457,6 @@ class DeskproClientTest extends TestCase
         $client->get('/articles');
     }
 
-    /**
-     * @covers ::get
-     */
     public function testGetProperRootExceptionMessage()
     {
         $this->expectException(DeskPRO\API\Exception\APIException::class);
@@ -558,9 +482,6 @@ class DeskproClientTest extends TestCase
         $client->get('/articles');
     }
 
-    /**
-     * @covers ::get
-     */
     public function testGetProperFieldExceptionMessage()
     {
         $this->expectException(DeskPRO\API\Exception\APIException::class);
@@ -590,9 +511,6 @@ class DeskproClientTest extends TestCase
         $client->get('/articles');
     }
 
-    /**
-     * @covers ::get
-     */
     public function testGetProperChildFieldExceptionMessage()
     {
         $this->expectException(DeskPRO\API\Exception\APIException::class);
@@ -626,9 +544,6 @@ class DeskproClientTest extends TestCase
         $client->get('/articles');
     }
 
-    /**
-     * @covers ::get
-     */
     public function testGetThrowsAuthenticationException()
     {
         $this->expectException(DeskPRO\API\Exception\AuthenticationException::class);
@@ -644,9 +559,6 @@ class DeskproClientTest extends TestCase
         $client->get('/articles');
     }
 
-    /**
-     * @covers ::get
-     */
     public function testGetThrowsAccessDeniedException()
     {
         $this->expectException(DeskPRO\API\Exception\AccessDeniedException::class);
@@ -662,9 +574,6 @@ class DeskproClientTest extends TestCase
         $client->get('/articles');
     }
 
-    /**
-     * @covers ::get
-     */
     public function testGetThrowsNotFoundException()
     {
         $this->expectException(DeskPRO\API\Exception\NotFoundException::class);

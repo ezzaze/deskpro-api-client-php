@@ -27,12 +27,11 @@
  */
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Deskpro\API\APIResponse;
 use Deskpro\API\APIResponseInterface;
 
-/**
- * @coversDefaultClass \DeskPRO\API\APIResponse
- */
+#[CoversClass(APIResponse::class)]
 class APIResponseTest extends TestCase
 {
     /**
@@ -66,11 +65,6 @@ class APIResponseTest extends TestCase
         $this->fixture = new APIResponse($this->data, $this->meta, $this->linked);
     }
 
-    /**
-     * @covers ::getData
-     * @covers ::getMeta
-     * @covers ::getLinked
-     */
     public function testDataMetaLinked()
     {
         $this->assertEquals($this->fixture->getData(), $this->data);
@@ -78,20 +72,11 @@ class APIResponseTest extends TestCase
         $this->assertEquals($this->fixture->getLinked(), $this->linked);
     }
 
-    /**
-     * @covers ::count
-     */
     public function testCount()
     {
         $this->assertEquals(count($this->fixture), count($this->data));
     }
 
-    /**
-     * @covers ::offsetSet
-     * @covers ::offsetExists
-     * @covers ::offsetUnset
-     * @covers ::offsetGet
-     */
     public function testArrayAccess()
     {
         $this->fixture[] = 'test data 3';
@@ -107,13 +92,6 @@ class APIResponseTest extends TestCase
         $this->assertFalse(isset($this->fixture[2]));
     }
 
-    /**
-     * @covers ::rewind
-     * @covers ::current
-     * @covers ::key
-     * @covers ::next
-     * @covers ::valid
-     */
     public function testIterator()
     {
         $values = [];

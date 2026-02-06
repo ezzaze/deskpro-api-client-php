@@ -133,7 +133,7 @@ class DeskproClient implements DeskproClientInterface
      * @param ClientInterface $httpClient  HTTP client used to make requests
      * @param LoggerInterface $logger      Used to log requests
      */
-    public function __construct($helpdeskUrl, ClientInterface $httpClient = null, LoggerInterface $logger = null)
+    public function __construct($helpdeskUrl, ?ClientInterface $httpClient = null, ?LoggerInterface $logger = null)
     {
         $this->setHelpdeskUrl($helpdeskUrl);
         $this->setHTTPClient($httpClient ?: new Client());
